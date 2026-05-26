@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
 /* ─── Mock data ─── */
@@ -487,7 +487,7 @@ function SettingsTab() {
 }
 
 /* ─── Dashboard layout ─── */
-export default function DashboardPage() {
+function DashboardContent() {
   const searchParams = useSearchParams();
   const key = searchParams.get("key");
   const [activeTab, setActiveTab] = useState<TabId>("overview");
@@ -572,5 +572,13 @@ export default function DashboardPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg)", fontSize: 14, color: "var(--text-muted)" }}>Đang tải...</div>}>
+      <DashboardContent />
+    </Suspense>
   );
 }
