@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --emerald:      #059669;
+  --emerald-mid:  #10B981;
+  --emerald-light:#34D399;
+  --emerald-pale: #ECFDF5;
+  --teal:         #0D9488;
+  --slate-900:    #0F172A;
+  --slate-800:    #1E293B;
+  --slate-700:    #334155;
+  --slate-600:    #475569;
+  --amber:        #F59E0B;
+  --danger:       #EF4444;
+  --info:         #3B82F6;
+  --purple:       #8B5CF6;
+  --bg:           #F8FAFC;
+  --surface:      #FFFFFF;
+  --text-dark:    #0F172A;
+  --text-mid:     #334155;
+  --text-muted:   #64748B;
+  --border:       #E2E8F0;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text-dark); }
+
+/* Hero grid animation */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.05; }
+  50%       { opacity: 0.12; }
+}
+@keyframes float-icon {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* Card hover */
+.feature-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(5,150,105,0.09);
+  border-color: rgba(5,150,105,0.25);
+}
+.pricing-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(5,150,105,0.12);
+}
+
+/* Status badges */
+.badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; }
+.badge-active   { background: #D1FAE5; color: #065F46; }
+.badge-trial    { background: #FEF3C7; color: #92400E; }
+.badge-leave    { background: #DBEAFE; color: #1E40AF; }
+.badge-off      { background: #F1F5F9; color: #475569; }
+.badge-approved { background: #D1FAE5; color: #065F46; }
+.badge-pending  { background: #FEF3C7; color: #92400E; }
+.badge-rejected { background: #FEE2E2; color: #991B1B; }
+.badge-paid     { background: #D1FAE5; color: #065F46; }
+.badge-unpaid   { background: #FEE2E2; color: #991B1B; }
+
+/* Sidebar nav */
+.hr-tab {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none; border: none; background: none; width: 100%; text-align: left;
+}
+.hr-tab:hover  { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); }
+.hr-tab.active { background: var(--emerald); color: #fff; }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.data-table td { padding: 12px 14px; font-size: 14px; border-bottom: 1px solid #F1F5F9; color: var(--text-mid); vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td { background: #F8FAFC; }
+
+/* Input */
+.hr-input {
+  padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px; color: var(--text-dark);
+  outline: none; background: white; width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hr-input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+
+/* KPI card */
+.kpi-card {
+  background: white; border-radius: 14px;
+  padding: 20px 22px; border: 1px solid var(--border);
+  transition: box-shadow 0.2s;
+}
+.kpi-card:hover { box-shadow: 0 8px 24px rgba(5,150,105,0.07); }
+
+/* Progress */
+.progress-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; }
+
+/* Attendance cell */
+.att-cell { padding: 6px 0; text-align: center; font-size: 13px; }
+.att-present { color: var(--emerald); font-weight: 700; }
+.att-absent  { color: var(--danger); font-weight: 700; }
+.att-late    { color: var(--amber); font-weight: 700; }
+.att-leave   { color: var(--info); font-weight: 700; }
+.att-weekend { color: var(--text-muted); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(5,150,105,0.15); border-radius: 3px; }
